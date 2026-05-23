@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TAS.TRL.Engine/TAS.TRL.Engine.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TAS.TRL.Engine.Verification/TAS.TRL.Engine.Verification.csproj" />
+    <Project Path="tests/TAS.TRL.Engine.LiveApiVerification/TAS.TRL.Engine.LiveApiVerification.csproj" />
+  </Folder>
+</Solution>

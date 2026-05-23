@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/trl-shared-library.schema.json",
+  "trlVersion": "0.2",
+  "id": "LowerAdjudicatorTieBreak",
+  "definitions": {
+    "tie_break": "group_placement_sum",
+    "tie_break_adjudicator_group": "lower"
+  },
+  "fragments": {
+    "tieBreak": {
+      "tieBreak": "group_placement_sum",
+      "tieBreakAdjudicatorGroup": "lower"
+    }
+  }
+}

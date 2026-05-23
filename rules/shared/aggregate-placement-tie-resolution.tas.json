@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schemas/trl-shared-library.schema.json",
+  "trlVersion": "0.2",
+  "id": "AggregatePlacementTieResolution",
+  "definitions": {
+    "place_or_better_count": "count(group_place where group_place <= sought_place)",
+    "place_or_better_sum": "sum(group_place where group_place <= sought_place)",
+    "raw_mark_threshold": "floor(mark_count / 2) + 1"
+  },
+  "fragments": {
+    "rankPlacements": {
+      "op": "aggregate.rankPlacements",
+      "aggregation": "sum(group_places)",
+      "ordering": [
+        {
+          "expr": "place_sum",
+          "direction": "asc"
+        }
+      ],
+      "tieBreaks": [
+        "place_or_better_count_sum",
+        "raw_mark_threshold_columns",
+        "shared_average_place"
+      ],
+      "rawMarkThreshold": "floor(mark_count / 2) + 1"
+    },
+    "rankFromGroupResults": {
+      "op": "aggregate.rankFromGroupResults",
+      "aggregation": "sum(group_places)",
+      "ordering": [
+        {
+          "expr": "place_sum",
+          "direction": "asc"
+        }
+      ],
+      "tieBreaks": [
+        "place_or_better_count_sum",
+        "raw_mark_threshold_columns",
+        "shared_average_place"
+      ],
+      "rawMarkThreshold": "floor(mark_count / 2) + 1"
+    }
+  }
+}

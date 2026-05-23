@@ -1,0 +1,50 @@
+{
+  "$schema": "../../schemas/trl-shared-library.schema.json",
+  "trlVersion": "0.2",
+  "id": "ThresholdColumnRanking",
+  "definitions": {
+    "threshold": "floor(mark_count / 2) + 1",
+    "count_le(place)": "count(mark where mark <= place)",
+    "sum_le(place)": "sum(mark where mark <= place)",
+    "threshold_count(place)": "if count_le(place) >= threshold then count_le(place) else 0",
+    "threshold_sum(place)": "if count_le(place) >= threshold then sum_le(place) else 0"
+  },
+  "fragments": {
+    "rankGroup": {
+      "op": "group.rankByThresholdColumns",
+      "threshold": "floor(mark_count / 2) + 1",
+      "ordering": [
+        {
+          "expr": "threshold_count(place)",
+          "direction": "desc"
+        },
+        {
+          "expr": "threshold_sum(place)",
+          "direction": "asc"
+        }
+      ],
+      "unresolved": [
+        "extend_place_column"
+      ],
+      "finalTie": "shared_average_place"
+    },
+    "rankGroups": {
+      "op": "group.rankAllByThresholdColumns",
+      "threshold": "floor(mark_count / 2) + 1",
+      "ordering": [
+        {
+          "expr": "threshold_count(place)",
+          "direction": "desc"
+        },
+        {
+          "expr": "threshold_sum(place)",
+          "direction": "asc"
+        }
+      ],
+      "unresolved": [
+        "extend_place_column"
+      ],
+      "finalTie": "shared_average_place"
+    }
+  }
+}

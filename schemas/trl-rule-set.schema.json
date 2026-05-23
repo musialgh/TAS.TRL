@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tanzsport.local/trl/trl-rule-set.schema.json",
+  "title": "TAS Rules Language (TRL) Rule Set",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "trlVersion",
+    "id",
+    "workflows"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "trlVersion": {
+      "type": "string"
+    },
+    "expectedChecksum": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-fA-F]{64}$"
+    },
+    "id": {
+      "type": "string"
+    },
+    "uses": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "definitions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "workflows": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/workflow"
+      }
+    }
+  },
+  "$defs": {
+    "workflow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "steps"
+      ],
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "input": {
+          "type": "string"
+        },
+        "output": {
+          "type": "string"
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/step"
+          }
+        }
+      }
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "op": {
+          "$ref": "#/$defs/operation"
+        },
+        "from": {
+          "type": "string",
+          "pattern": "^[^.]+\\.[^.]+$"
+        },
+        "threshold": {
+          "type": "string"
+        },
+        "aggregation": {
+          "type": "string"
+        },
+        "tieBreaks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rawMarkThreshold": {
+          "type": "string"
+        },
+        "selectionRoundKinds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "selectionTarget": {
+          "type": "string"
+        },
+        "selectionThreshold": {
+          "type": "string"
+        },
+        "derivedPlacement": {
+          "type": "string"
+        },
+        "placementEvaluation": {
+          "type": "string"
+        },
+        "tieBreak": {
+          "type": "string"
+        },
+        "tieBreakAdjudicatorGroup": {
+          "type": "string"
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "op"
+          ]
+        },
+        {
+          "required": [
+            "from"
+          ]
+        }
+      ]
+    },
+    "operation": {
+      "type": "string",
+      "enum": [
+        "group.rankByThresholdColumns",
+        "group.rankAllByThresholdColumns",
+        "aggregate.rankPlacements",
+        "aggregate.rankFromGroupResults",
+        "compose.competitionResult",
+        "criteria.evaluateRound"
+      ]
+    }
+  }
+}

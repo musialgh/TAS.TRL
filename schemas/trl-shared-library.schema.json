@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tanzsport.local/trl/trl-shared-library.schema.json",
+  "title": "TAS Rules Language (TRL) Shared Rule Library",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "trlVersion",
+    "id"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "trlVersion": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "definitions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "fragments": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "op": {
+            "$ref": "#/$defs/operation"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "operation": {
+      "type": "string",
+      "enum": [
+        "group.rankByThresholdColumns",
+        "group.rankAllByThresholdColumns",
+        "aggregate.rankPlacements",
+        "aggregate.rankFromGroupResults",
+        "compose.competitionResult",
+        "criteria.evaluateRound"
+      ]
+    }
+  }
+}

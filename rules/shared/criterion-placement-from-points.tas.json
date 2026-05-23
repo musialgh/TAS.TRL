@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/trl-shared-library.schema.json",
+  "trlVersion": "0.2",
+  "id": "CriterionPlacementFromPoints",
+  "definitions": {
+    "derived_placement": "rank_desc(sum(criteria_points))",
+    "placement_evaluation": "threshold_column_ranking"
+  },
+  "fragments": {
+    "placement": {
+      "derivedPlacement": "rank_desc(sum(criteria_points))",
+      "placementEvaluation": "threshold_column_ranking"
+    }
+  }
+}

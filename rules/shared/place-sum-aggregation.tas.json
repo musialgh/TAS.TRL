@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schemas/trl-shared-library.schema.json",
+  "trlVersion": "0.2",
+  "id": "PlaceSumAggregation",
+  "definitions": {
+    "place_sum": "sum(group_places)"
+  },
+  "fragments": {
+    "ordering": {
+      "ordering": [
+        {
+          "expr": "place_sum",
+          "direction": "asc"
+        }
+      ]
+    }
+  }
+}

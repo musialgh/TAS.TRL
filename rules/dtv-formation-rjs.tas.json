@@ -1,0 +1,25 @@
+{
+  "$schema": "../schemas/trl-rule-set.schema.json",
+  "trlVersion": "0.2",
+  "id": "DTV_Formation_RJS",
+  "uses": [
+    "RelativeJudgingSystem",
+    "ThresholdColumnRanking",
+    "SelectionByTwoThirds",
+    "CriterionPlacementFromPoints",
+    "LowerAdjudicatorTieBreak"
+  ],
+  "workflows": {
+    "evaluateRound": {
+      "description": "Evaluates one RJS round from adjudicator criterion scores.",
+      "input": "CriterionRoundInput",
+      "output": "result",
+      "steps": [
+        {
+          "id": "result",
+          "from": "RelativeJudgingSystem.evaluateRound"
+        }
+      ]
+    }
+  }
+}

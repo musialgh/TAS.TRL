@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/trl-shared-library.schema.json",
+  "trlVersion": "0.2",
+  "id": "SelectionByTwoThirds",
+  "definitions": {
+    "selection_mark": "place <= selection_target",
+    "selection_target": "ceil(entity_count * 2 / 3)",
+    "selection_aggregation": "sum(selection_marks)",
+    "selection_threshold": "floor(mark_count / 2) + 1"
+  },
+  "fragments": {
+    "selection": {
+      "selectionTarget": "ceil(entity_count * 2 / 3)",
+      "selectionThreshold": "floor(mark_count / 2) + 1"
+    }
+  }
+}

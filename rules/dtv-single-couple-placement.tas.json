@@ -1,0 +1,55 @@
+{
+  "$schema": "../schemas/trl-rule-set.schema.json",
+  "trlVersion": "0.2",
+  "id": "DTV_SingleCouple_Placement",
+  "uses": [
+    "ThresholdColumnRanking",
+    "PlaceSumAggregation",
+    "AggregatePlacementTieResolution"
+  ],
+  "workflows": {
+    "rankDance": {
+      "description": "Ranks one group of entities by the configured threshold-column rule.",
+      "input": "DanceMarks",
+      "output": "result",
+      "steps": [
+        {
+          "id": "result",
+          "from": "ThresholdColumnRanking.rankGroup"
+        }
+      ]
+    },
+    "rankRoundPlacements": {
+      "description": "Ranks a round from already calculated entity placements.",
+      "input": "EntityDancePlacements[]",
+      "output": "result",
+      "steps": [
+        {
+          "id": "result",
+          "from": "AggregatePlacementTieResolution.rankPlacements"
+        }
+      ]
+    },
+    "evaluateCompetition": {
+      "description": "Ranks all groups, aggregates the placements, and resolves round ties.",
+      "input": "CompetitionInput",
+      "output": "result",
+      "steps": [
+        {
+          "id": "danceResults",
+          "from": "ThresholdColumnRanking.rankGroups"
+        },
+        {
+          "id": "roundResult",
+          "from": "AggregatePlacementTieResolution.rankFromGroupResults"
+        },
+        {
+          "id": "result",
+          "op": "compose.competitionResult",
+          "danceResults": "danceResults",
+          "roundResult": "roundResult"
+        }
+      ]
+    }
+  }
+}

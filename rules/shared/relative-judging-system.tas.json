@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schemas/trl-shared-library.schema.json",
+  "trlVersion": "0.2",
+  "id": "RelativeJudgingSystem",
+  "fragments": {
+    "evaluateRound": {
+      "op": "criteria.evaluateRound",
+      "criteria": [
+        {
+          "id": "TQ",
+          "name": "Technical Quality",
+          "number": 1,
+          "adjudicatorGroup": "lower"
+        },
+        {
+          "id": "MM",
+          "name": "Movement to Music",
+          "number": 2,
+          "adjudicatorGroup": "lower"
+        },
+        {
+          "id": "TS",
+          "name": "Team Skills",
+          "number": 3,
+          "adjudicatorGroup": "upper"
+        },
+        {
+          "id": "CP",
+          "name": "Choreography and Presentation",
+          "number": 4,
+          "adjudicatorGroup": "upper"
+        }
+      ],
+      "scoreScale": {
+        "min": 1,
+        "max": 10,
+        "higherIsBetter": true
+      },
+      "selectionRoundKinds": [
+        "preliminary",
+        "intermediate"
+      ],
+      "selectionTarget": "ceil(entity_count * 2 / 3)",
+      "selectionThreshold": "floor(mark_count / 2) + 1",
+      "derivedPlacement": "rank_desc(sum(criteria_points))",
+      "placementEvaluation": "threshold_column_ranking",
+      "tieBreak": "group_placement_sum",
+      "tieBreakAdjudicatorGroup": "lower"
+    }
+  }
+}
