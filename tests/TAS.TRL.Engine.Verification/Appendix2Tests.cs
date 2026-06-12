@@ -120,6 +120,58 @@ public sealed class Appendix2Tests
         TestSupport.AssertPlaces(result.RoundResult.PlacesByEntity, ("35", 1), ("25", 2), ("45", 3), ("55", 4), ("75", 5), ("65", 6));
     }
 
+    [Fact]
+    public void ExamplePResolvesRawMarkTie()
+    {
+        var input = new CompetitionInput([
+            TestSupport.Dance(
+                "SW",
+                ("27", [2, 2, 5, 2, 5]),
+                ("37", [3, 3, 6, 3, 6]),
+                ("47", [4, 5, 3, 1, 1]),
+                ("57", [1, 1, 2, 5, 3]),
+                ("67", [6, 6, 1, 4, 4]),
+                ("77", [5, 4, 4, 6, 2])),
+            TestSupport.Dance(
+                "TG",
+                ("27", [1, 2, 2, 3, 4]),
+                ("37", [3, 1, 3, 1, 3]),
+                ("47", [2, 5, 5, 5, 5]),
+                ("57", [4, 4, 4, 4, 1]),
+                ("67", [6, 6, 6, 6, 6]),
+                ("77", [5, 3, 1, 2, 2])),
+            TestSupport.Dance(
+                "VW",
+                ("27", [1, 1, 1, 1, 1]),
+                ("37", [2, 3, 4, 5, 6]),
+                ("47", [3, 4, 5, 6, 2]),
+                ("57", [4, 5, 6, 2, 3]),
+                ("67", [5, 2, 2, 3, 4]),
+                ("77", [6, 6, 3, 4, 5])),
+            TestSupport.Dance(
+                "SF",
+                ("27", [3, 3, 1, 3, 6]),
+                ("37", [1, 1, 2, 5, 2]),
+                ("47", [4, 5, 4, 4, 1]),
+                ("57", [5, 6, 3, 2, 3]),
+                ("67", [2, 2, 5, 1, 5]),
+                ("77", [6, 4, 6, 6, 4])),
+            TestSupport.Dance(
+                "QS",
+                ("27", [2, 6, 2, 6, 1]),
+                ("37", [4, 4, 6, 3, 6]),
+                ("47", [1, 5, 1, 5, 2]),
+                ("57", [6, 3, 3, 4, 5]),
+                ("67", [5, 1, 5, 1, 4]),
+                ("77", [3, 2, 4, 2, 3]))
+        ]);
+
+        var result = SingleCoupleEngine().Execute<CompetitionInput, CompetitionResult>("evaluateCompetition", input);
+
+        TestSupport.AssertPlaces(result.DanceResults.Single(dance => dance.DanceId == "VW").PlacesByEntity, ("27", 1), ("67", 2), ("37", 4m), ("47", 4m), ("57", 4m), ("77", 6));
+        TestSupport.AssertPlaces(result.RoundResult.PlacesByEntity, ("27", 1), ("37", 2), ("47", 3), ("57", 4), ("67", 5), ("77", 6));
+    }
+
     private static TrlRuleEngine SingleCoupleEngine()
     {
         return TrlRuleEngine.FromFile(TestSupport.RulePath("dtv-single-couple-placement.tas.json"));
